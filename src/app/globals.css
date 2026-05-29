@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sora: "Sora", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+}
+
+* { -webkit-font-smoothing: antialiased; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-jakarta);
+  color: #1a1a1a;
+}
+
+::selection { background: #159b9b; color: #fff; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+
+@layer components {
+  /* The signature full-app gradient background */
+  .app-bg { @apply bg-app-gradient min-h-screen; background-attachment: fixed; }
+
+  /* Glassmorphic translucent panels that sit on the gradient */
+  .glass { @apply bg-white/[0.08] backdrop-blur-xl border border-white/20; }
+  .glass-card { @apply bg-white/[0.08] backdrop-blur-xl border border-white/20 rounded-3xl; }
+  .glass-soft { @apply bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-2xl; }
+
+  /* Solid white card (auth panels, white-bg screens) */
+  .card { @apply bg-white rounded-3xl border border-black/[0.06] shadow-soft; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-display font-semibold transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none select-none;
+  }
+  /* Primary gradient CTA — rounded rectangle like Figma */
+  .btn-primary { @apply btn bg-btn-gradient text-white px-7 py-3 rounded-xl shadow-card hover:brightness-110 active:scale-[0.98]; }
+  .btn-primary-r { @apply btn bg-btn-gradient-r text-white px-7 py-3 rounded-xl shadow-card hover:brightness-110 active:scale-[0.98]; }
+  /* Outline on glass (white text) */
+  .btn-glass { @apply btn border border-white/40 text-white px-6 py-3 rounded-xl hover:bg-white/10 active:scale-[0.98]; }
+  /* White solid (on gradient) */
+  .btn-white { @apply btn bg-white text-brand-deep px-6 py-3 rounded-xl hover:bg-white/90 active:scale-[0.98]; }
+  /* Text/ghost link */
+  .btn-link { @apply btn text-white px-4 py-3 rounded-xl hover:bg-white/10; }
+
+  /* Inputs on glass */
+  .input-glass {
+    @apply w-full rounded-xl border border-white/30 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none transition focus:border-white/70 focus:bg-white/10;
+  }
+  /* Inputs on white */
+  .input {
+    @apply w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-40 outline-none transition focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/10;
+  }
+  .label-w { @apply block text-sm font-medium text-white/85 mb-1.5; }
+  .label { @apply block text-sm font-medium text-ink-80 mb-1.5; }
+
+  /* Pill chips (occasions/categories) */
+  .pill { @apply inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium transition cursor-pointer select-none; }
+  .pill-outline { @apply pill border border-white/40 text-white/90 hover:bg-white/10; }
+  .pill-active { @apply pill bg-btn-gradient text-white; }
+
+  .tab { @apply rounded-full px-4 py-2 text-sm font-medium transition cursor-pointer; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.grain { background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 18px 18px; }
