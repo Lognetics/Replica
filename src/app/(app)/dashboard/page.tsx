@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus, ScanLine, Camera, Glasses, ArrowRight } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
 import { useStore } from "@/lib/store";
 import { fashionImg } from "@/lib/data";
@@ -47,6 +47,24 @@ export default function Dashboard() {
           />
         </div>
       </section>
+
+      {/* Immersive studio promo */}
+      <Link href="/immersive" className="group block">
+        <section className="glass-card flex flex-col items-start justify-between gap-4 p-6 transition hover:border-white/40 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-4">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-btn-gradient text-white"><ScanLine className="h-6 w-6" /></span>
+            <div>
+              <p className="font-display text-lg font-semibold text-white">Immersive Studio — new</p>
+              <p className="text-sm text-white/70">Scan your body for fit-matched looks, try garments on in AR, or step into the VR runway.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 text-white/80">
+            <span className="flex items-center gap-1.5 text-sm"><Camera className="h-4 w-4" /> AR</span>
+            <span className="flex items-center gap-1.5 text-sm"><Glasses className="h-4 w-4" /> VR</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-white">Open <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </div>
+        </section>
+      </Link>
 
       {/* Two columns */}
       <div className="grid gap-6 lg:grid-cols-2">

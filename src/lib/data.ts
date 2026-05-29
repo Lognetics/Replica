@@ -250,3 +250,70 @@ export const WORKFLOW_STAGES = [
   { key: "stitch", label: "In Final Stitch", desc: "Finishing touches in progress" },
   { key: "delivery", label: "Ready for Delivery", desc: "Out for delivery soon" },
 ];
+
+// ---- Immersive Studio: body types + fit recommendations ----
+export type BodyType = {
+  key: string;
+  name: string;
+  blurb: string;
+  measurements: { label: string; value: string }[];
+  tips: string[];
+  looks: { img: number; name: string; reason: string }[];
+};
+
+export const BODY_TYPES: BodyType[] = [
+  {
+    key: "hourglass",
+    name: "Hourglass",
+    blurb: "Balanced bust and hips with a defined waist. Styles that follow your natural curves work best.",
+    measurements: [
+      { label: "Bust", value: "92 cm" },
+      { label: "Waist", value: "68 cm" },
+      { label: "Hips", value: "96 cm" },
+      { label: "Height", value: "168 cm" },
+    ],
+    tips: ["Cinched waists", "Wrap & bodycon silhouettes", "High-waisted bottoms"],
+    looks: [
+      { img: 0, name: "Wrap Midi Dress", reason: "Defines your waistline and follows your curves." },
+      { img: 1, name: "Belted Jumpsuit", reason: "Accentuates the balanced bust-to-hip ratio." },
+      { img: 11, name: "High-waist Set", reason: "Elongates while highlighting your waist." },
+      { img: 5, name: "Bodycon Gown", reason: "Hugs your silhouette for an elegant line." },
+    ],
+  },
+  {
+    key: "pear",
+    name: "Pear / Triangle",
+    blurb: "Hips wider than the bust. Draw the eye upward and balance your lower half.",
+    measurements: [
+      { label: "Bust", value: "86 cm" },
+      { label: "Waist", value: "70 cm" },
+      { label: "Hips", value: "102 cm" },
+      { label: "Height", value: "165 cm" },
+    ],
+    tips: ["Statement shoulders", "A-line skirts", "Boat & off-shoulder necklines"],
+    looks: [
+      { img: 2, name: "Structured Blazer", reason: "Adds shoulder definition to balance your hips." },
+      { img: 6, name: "A-line Midi", reason: "Skims the hips without clinging." },
+      { img: 3, name: "Off-shoulder Top", reason: "Pulls focus to your upper body." },
+      { img: 9, name: "Wide-leg Trouser", reason: "Creates a long, balanced lower line." },
+    ],
+  },
+  {
+    key: "rectangle",
+    name: "Rectangle / Athletic",
+    blurb: "Bust, waist and hips are similar. Create curves and definition with layering and texture.",
+    measurements: [
+      { label: "Bust", value: "88 cm" },
+      { label: "Waist", value: "76 cm" },
+      { label: "Hips", value: "90 cm" },
+      { label: "Height", value: "172 cm" },
+    ],
+    tips: ["Peplum & ruffles", "Belts to define waist", "Layered textures"],
+    looks: [
+      { img: 8, name: "Peplum Top", reason: "Adds curve at the waist and hip." },
+      { img: 4, name: "Belted Coat", reason: "Carves out a waistline." },
+      { img: 7, name: "Ruffle Dress", reason: "Builds dimension and movement." },
+      { img: 10, name: "Layered Knit Set", reason: "Texture creates the illusion of curves." },
+    ],
+  },
+];

@@ -14,6 +14,7 @@ import {
   Settings,
   LogOut,
   ChevronDown,
+  ScanLine,
   X,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -30,6 +31,7 @@ type Item = {
 const NAV: Item[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
   { href: "/style-my-look", label: "Style My Look", icon: Scissors, children: [] },
+  { href: "/immersive", label: "AR / VR Studio", icon: ScanLine },
   { href: "/inspiration", label: "Inspiration", icon: Folder },
   {
     href: "/marketplace",
